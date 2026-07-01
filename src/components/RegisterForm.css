@@ -1,0 +1,262 @@
+/* ===== CONTENEUR PRINCIPAL ===== */
+.register-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+/* ===== ANIMATIONS CONFETTIS ===== */
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #ff6b6b, #ff8e8e);
+    opacity: 0.8;
+    animation: fall 3s infinite ease-in;
+    pointer-events: none;
+}
+
+.confetti:nth-child(1) {
+    left: 10%;
+    background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+    animation-delay: 0s;
+}
+
+.confetti:nth-child(2) {
+    left: 30%;
+    background: linear-gradient(45deg, #6bcf7f, #4ecdc4);
+    animation-delay: 0.5s;
+}
+
+.confetti:nth-child(3) {
+    left: 50%;
+    background: linear-gradient(45deg, #a8edea, #fed6e3);
+    animation-delay: 1s;
+}
+
+.confetti:nth-child(4) {
+    left: 70%;
+    background: linear-gradient(45deg, #ffd89b, #19547b);
+    animation-delay: 1.5s;
+}
+
+.confetti:nth-child(5) {
+    left: 90%;
+    background: linear-gradient(45deg, #ff9a56, #ff6a88);
+    animation-delay: 2s;
+}
+
+/* ===== TITRE ===== */
+.register-title {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: bounce 2s infinite;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* ===== FORMULAIRE ===== */
+.register-form {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 450px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== GROUPES DE FORMULAIRE ===== */
+.form-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group:last-of-type {
+    margin-bottom: 30px;
+}
+
+/* ===== LABELS ===== */
+.register-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    text-transform: capitalize;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== INPUTS ===== */
+.register-input {
+    padding: 15px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+    font-family: inherit;
+}
+
+.register-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background-color: white;
+    transform: translateY(-2px);
+}
+
+.register-input:hover:not(:focus) {
+    border-color: #764ba2;
+}
+
+/* ===== MESSAGES D'ERREUR ===== */
+.error-message {
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    font-weight: 500;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+/* ===== BOUTON SUBMIT ===== */
+.submit-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #764ba2 0%, #f093fb 100%);
+    transition: left 0.3s ease;
+    z-index: -1;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+}
+
+.submit-btn:hover:before {
+    left: 0;
+}
+
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .register-container {
+        min-height: auto;
+        padding: 20px 10px;
+    }
+
+    .register-title {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .register-form {
+        padding: 30px 20px;
+        max-width: 100%;
+    }
+
+    .register-input,
+    .submit-btn {
+        font-size: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-container {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    }
+
+    .register-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .register-form {
+        padding: 25px 15px;
+        border-radius: 15px;
+    }
+
+    .confetti {
+        width: 8px;
+        height: 8px;
+    }
+}
